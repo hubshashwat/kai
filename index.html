@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 23rd, Kai! 🌸</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --pink-deep:   #d63384;
+    --pink-main:   #f472b6;
+    --pink-soft:   #fce7f3;
+    --pink-blush:  #fdf2f8;
+    --choc:        #4a1c2c;
+    --choc-mid:    #7b3450;
+    --gold:        #f0b97b;
+    --cream:       #fff8fb;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--choc);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* PETAL CANVAS */
+  #petal-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SPARKLE TRAIL */
+  .sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 8px var(--pink-main);
+    animation: fadeFloat 0.8s ease-out forwards;
+  }
+  @keyframes fadeFloat {
+    0% { transform: scale(1) translateY(0); opacity: 0.8; }
+    100% { transform: scale(0) translateY(-20px); opacity: 0; }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    text-align: center;
+    perspective: 1000px;
+  }
+
+  .age-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(7rem, 22vw, 14rem);
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-deep), var(--choc-mid));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 24px rgba(214,51,132,0.18));
+    user-select: none;
+    transition: transform 0.1s ease-out;
+    transform-style: preserve-3d;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 5vw, 2.4rem);
+    color: var(--pink-deep);
+    margin-top: -0.5rem;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: normal;
+    color: var(--choc);
+  }
+
+  .hero-sub {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: var(--choc-mid);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .scroll-hint {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--pink-main);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: bob 2s ease-in-out infinite;
+  }
+  .scroll-hint svg { width: 20px; height: 20px; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* SECTION SHARED */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+  section + section { padding-top: 0; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pink-main);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+
+  /* WISH CARDS */
+  .wish-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .wish-card {
+    background: white;
+    border: 1.5px solid var(--pink-soft);
+    border-radius: 18px;
+    padding: 1.4rem 1.2rem;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .wish-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--pink-soft), white);
+    opacity: 0;
+    transition: opacity 0.25s;
+    border-radius: inherit;
+  }
+  .wish-card:hover::after, .wish-card:focus::after { opacity: 1; }
+  .wish-card:hover, .wish-card:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(244,114,182,0.18);
+    border-color: var(--pink-main);
+    outline: none;
+  }
+  .wish-card > * { position: relative; z-index: 1; }
+
+  .wish-icon { font-size: 2.2rem; margin-bottom: 0.5rem; display: block; transition: transform 0.3s; }
+  .wish-card:hover .wish-icon { transform: scale(1.1) rotate(5deg); }
+  
+  .wish-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--choc);
+    margin-bottom: 0.25rem;
+  }
+  .wish-text { font-size: 0.84rem; color: var(--choc-mid); line-height: 1.5; }
+
+  /* TREAT BUILDER */
+  .treat-zone {
+    background: white;
+    border: 1.5px solid var(--pink-soft);
+    border-radius: 24px;
+    padding: 2rem;
+    margin-top: 1.5rem;
+    position: relative;
+  }
+  .treat-zone h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+  .treat-zone p { font-size: 0.88rem; color: var(--choc-mid); margin-bottom: 1.2rem; }
+
+  .ingredient-grid {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.4rem;
+  }
+  .ingredient {
+    background: var(--pink-blush);
+    border: 1.5px solid var(--pink-soft);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    color: var(--choc);
+  }
+  .ingredient:hover { border-color: var(--pink-main); background: var(--pink-soft); transform: translateY(-2px); }
+  .ingredient.selected {
+    background: var(--pink-deep);
+    color: white;
+    border-color: var(--pink-deep);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(214,51,132,0.2);
+  }
+
+  .bowl-container {
+    position: relative;
+  }
+
+  .bowl {
+    min-height: 80px;
+    background: linear-gradient(135deg, var(--pink-blush), var(--cream));
+    border-radius: 16px;
+    border: 1.5px dashed var(--pink-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  
+  .bowl.shake {
+    animation: shakeBowl 0.4s ease-in-out;
+  }
+
+  @keyframes shakeBowl {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    25% { transform: translateX(-4px) rotate(-2deg); }
+    50% { transform: translateX(4px) rotate(2deg); }
+    75% { transform: translateX(-4px) rotate(-1deg); }
+  }
+
+  .bowl span {
+    animation: dropIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    opacity: 0;
+    transform: translateY(-20px) scale(0.5);
+  }
+
+  @keyframes dropIn {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .bowl-empty {
+    font-size: 0.84rem;
+    color: var(--pink-main);
+    letter-spacing: 0.05em;
+    font-style: italic;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .mix-btn {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    background: var(--pink-main);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(244,114,182,0.3);
+    transition: transform 0.2s;
+    display: none;
+  }
+  .mix-btn:hover { transform: scale(1.1) rotate(15deg); }
+  .mix-btn:active { transform: scale(0.9); }
+
+  .treat-result {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--choc-mid);
+    min-height: 1.5rem;
+    text-align: center;
+    font-style: italic;
+    transition: opacity 0.3s;
+  }
+
+  /* FLOWER GARDEN */
+  .garden {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .flower-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 2.4rem;
+    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
+    filter: grayscale(0.2);
+    padding: 0;
+  }
+  .flower-btn:hover { transform: scale(1.4) rotate(-5deg); filter: none; }
+  .flower-btn.bloomed { animation: bloom 0.5s cubic-bezier(.34,1.56,.64,1) forwards; filter: none; }
+  @keyframes bloom {
+    0%  { transform: scale(0.5) rotate(-20deg); opacity: 0; }
+    40% { transform: scale(1.4) rotate(10deg);  opacity: 1; }
+    100%{ transform: scale(1)   rotate(0deg);  opacity: 1; }
+  }
+
+  .garden-msg {
+    width: 100%;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--pink-deep);
+    font-style: italic;
+    min-height: 1.4rem;
+    transition: opacity 0.3s;
+  }
+
+  /* CONFETTI BUTTON */
+  .confetti-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 4rem 0 6rem;
+  }
+
+  .big-btn {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(244,114,182,0.35);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    letter-spacing: 0.03em;
+  }
+  .big-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 36px rgba(244,114,182,0.4); }
+  .big-btn:active { transform: scale(0.97); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    color: var(--pink-main);
+    letter-spacing: 0.08em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="petal-canvas"></canvas>
+
+<div class="hero">
+  <div class="age-badge" id="hero-badge">23</div>
+  <h1 class="hero-title">Happy Birthday, <span class="hero-name">Kai</span></h1>
+  <p class="hero-sub">Your day, your world, your magic</p>
+  <div class="scroll-hint">
+    <span>explore below</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 9l6 6 6-6"/>
+    </svg>
+  </div>
+</div>
+
+<section>
+  <p class="section-label">For you today</p>
+  <div class="wish-grid">
+    <div class="wish-card" tabindex="0" onclick="popCard(this)">
+      <span class="wish-icon">🌸</span>
+      <div class="wish-title">Forever in bloom</div>
+      <p class="wish-text">May you always find yourself surrounded by beauty that takes your breath away.</p>
+    </div>
+    <div class="wish-card" tabindex="0" onclick="popCard(this)">
+      <span class="wish-icon">🍫</span>
+      <div class="wish-title">Sweet every day</div>
+      <p class="wish-text">Life as rich and layered as your favourite chocolate: never just milk, always complex.</p>
+    </div>
+    <div class="wish-card" tabindex="0" onclick="popCard(this)">
+      <span class="wish-icon">🫰</span>
+      <div class="wish-title">Joy in the crunch</div>
+      <p class="wish-text">Chips, laughs, late nights: the good stuff is usually found in the little moments.</p>
+    </div>
+    <div class="wish-card" tabindex="0" onclick="popCard(this)">
+      <span class="wish-icon">🌷</span>
+      <div class="wish-title">A Kai-shaped year</div>
+      <p class="wish-text">Twenty-three has never looked this radiant. Make this one completely yours.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Build Kai's perfect treat</p>
+  <div class="treat-zone">
+    <h3>The Birthday Bowl</h3>
+    <p>Pick everything you'd put in. No judgment, all delight.</p>
+    <div class="ingredient-grid" id="ingredients">
+      <div class="ingredient" data-emoji="🍫" onclick="toggleIngredient(this)">Dark Chocolate</div>
+      <div class="ingredient" data-emoji="🍬" onclick="toggleIngredient(this)">Milk Choc Chips</div>
+      <div class="ingredient" data-emoji="🥔" onclick="toggleIngredient(this)">Salt & Vinegar Crisps</div>
+      <div class="ingredient" data-emoji="🍟" onclick="toggleIngredient(this)">Kettle Chips</div>
+      <div class="ingredient" data-emoji="🌸" onclick="toggleIngredient(this)">Rose Petals</div>
+      <div class="ingredient" data-emoji="🍓" onclick="toggleIngredient(this)">Strawberries</div>
+      <div class="ingredient" data-emoji="🫐" onclick="toggleIngredient(this)">Blueberries</div>
+      <div class="ingredient" data-emoji="🍦" onclick="toggleIngredient(this)">Pink Ice Cream</div>
+      <div class="ingredient" data-emoji="🧁" onclick="toggleIngredient(this)">Sprinkle Cupcake</div>
+      <div class="ingredient" data-emoji="🎀" onclick="toggleIngredient(this)">Pink Ribbon</div>
+    </div>
+    <div class="bowl-container">
+      <div class="bowl" id="bowl"><span class="bowl-empty">your bowl is waiting…</span></div>
+      <button class="mix-btn" id="mix-btn" onclick="mixBowl()" title="Mix it up!">🌀</button>
+    </div>
+    <p class="treat-result" id="treat-result"></p>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Kai's garden</p>
+  <div class="garden" id="garden">
+    <button class="flower-btn" onclick="bloomFlower(this, '🌸', 'Cherry blossoms: fleeting & breathtaking, just like the best moments.')">🌸</button>
+    <button class="flower-btn" onclick="bloomFlower(this, '🌷', 'Tulips: bold colour, zero apologies.')">🌷</button>
+    <button class="flower-btn" onclick="bloomFlower(this, '🌺', 'Hibiscus: tropical, fierce, unforgettable.')">🌺</button>
+    <button class="flower-btn" onclick="bloomFlower(this, '🌹', 'Roses: classic because they\'re actually that good.')">🌹</button>
+    <button class="flower-btn" onclick="bloomFlower(this, '🌼', 'Daisies: simple things that somehow make everything better.')">🌼</button>
+    <button class="flower-btn" onclick="bloomFlower(this, '💐', 'A whole bouquet: because one flower was never going to be enough.')">💐</button>
+    <button class="flower-btn" onclick="bloomFlower(this, '🌻', 'Sunflowers: always turning toward the light. That\'s so you.')">🌻</button>
+    <button class="flower-btn" onclick="bloomFlower(this, '🪷', 'Lotus: rising through the mud, glowing anyway.')">🪷</button>
+    <p class="garden-msg" id="garden-msg">tap a flower to hear its secret</p>
+  </div>
+</section>
+
+<div class="confetti-wrap">
+  <button class="big-btn" onclick="launchCelebration()">✨ Celebrate Kai ✨</button>
+</div>
+
+<div class="footer">Made with love &nbsp;•&nbsp; 🌸 Happy 23rd, Kai 🌸</div>
+
+<script>
+/* GLOBAL MOUSE TRACKING FOR INTERACTIONS */
+let mouseX = 0;
+let mouseY = 0;
+let lastSparkleTime = 0;
+
+window.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+
+  // Sparkle Trail Effect
+  const now = Date.now();
+  if (now - lastSparkleTime > 40) { // Limit spark creation rate
+    createSparkle(mouseX, mouseY);
+    lastSparkleTime = now;
+  }
+
+  // 3D Tilt for Hero Badge
+  const badge = document.getElementById('hero-badge');
+  const centerX = window.innerWidth / 2;
+  const centerY = window.innerHeight / 2;
+  const rotateX = ((centerY - mouseY) / 25).toFixed(2);
+  const rotateY = ((mouseX - centerX) / 25).toFixed(2);
+  badge.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+function createSparkle(x, y) {
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+  sparkle.style.left = (x - 3 + (Math.random() * 10 - 5)) + 'px';
+  sparkle.style.top = (y - 3 + (Math.random() * 10 - 5)) + 'px';
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 800);
+}
+
+/* PETAL RAIN WITH WIND DODGE */
+const canvas = document.getElementById('petal-canvas');
+const ctx = canvas.getContext('2d');
+let petals = [];
+
+function resize() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const PETAL_COLORS = ['#f472b6','#fce7f3','#d63384','#f9a8d4','#fbcfe8','#fecdd3'];
+
+function spawnPetal() {
+  return {
+    x:     Math.random() * canvas.width,
+    y:     -20,
+    size:  10 + Math.random() * 14,
+    speed: 0.8 + Math.random() * 1.4,
+    drift: (Math.random() - 0.5) * 0.8,
+    rot:   Math.random() * Math.PI * 2,
+    rotV:  (Math.random() - 0.5) * 0.04,
+    color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+    alpha: 0.55 + Math.random() * 0.35,
+  };
+}
+
+for (let i = 0; i < 35; i++) {
+  const p = spawnPetal();
+  p.y = Math.random() * window.innerHeight;
+  petals.push(p);
+}
+
+function drawPetal(p) {
+  ctx.save();
+  ctx.globalAlpha = p.alpha;
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.rot);
+  ctx.fillStyle = p.color;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, p.size * 0.4, p.size * 0.7, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animatePetals() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  petals.forEach(p => {
+    drawPetal(p);
+    
+    // Wind Interaction - Dodge the mouse
+    const dx = p.x - mouseX;
+    const dy = p.y - mouseY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    
+    if (dist < 120) {
+      p.x += dx * 0.03;
+      p.y += dy * 0.03;
+      p.rotV += 0.01; // Spin faster when hit by wind
+    }
+
+    p.y  += p.speed;
+    p.x  += p.drift + Math.sin(p.y * 0.02) * 0.5;
+    p.rot += p.rotV;
+    
+    // Reset petal if it falls off screen or gets pushed too far right/left
+    if (p.y > canvas.height + 30 || p.x < -50 || p.x > canvas.width + 50) {
+        Object.assign(p, spawnPetal());
+        if(p.x < -50 || p.x > canvas.width + 50) p.y = Math.random() * canvas.height;
+    }
+  });
+  requestAnimationFrame(animatePetals);
+}
+animatePetals();
+
+/* WISH CARDS */
+function popCard(el) {
+  el.style.transform = 'scale(0.92)';
+  setTimeout(() => el.style.transform = '', 180);
+  spawnBurst(el);
+}
+
+function spawnBurst(el) {
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top  + rect.height / 2;
+  for (let i = 0; i < 10; i++) {
+    const dot = document.createElement('div');
+    dot.style.cssText = `
+      position:fixed;left:${cx}px;top:${cy}px;
+      width:8px;height:8px;border-radius:50%;
+      background:${PETAL_COLORS[i % PETAL_COLORS.length]};
+      pointer-events:none;z-index:999;
+      transform:translate(-50%,-50%);
+      transition:transform 0.5s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 0.5s ease;
+    `;
+    document.body.appendChild(dot);
+    const angle = (i / 10) * Math.PI * 2;
+    const dist  = 60 + Math.random() * 50;
+    requestAnimationFrame(() => {
+      dot.style.transform = `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px)) scale(0)`;
+      dot.style.opacity   = '0';
+    });
+    setTimeout(() => dot.remove(), 520);
+  }
+}
+
+/* TREAT BUILDER */
+const treatMessages = [
+  "That's… actually genius. Salty, sweet, floral. Chef kiss.",
+  "Kai-approved combo right there. Certified iconic.",
+  "Chaotic? Maybe. Perfect? Absolutely.",
+  "The birthday bowl of the century. We don't gatekeep joy here.",
+  "Sweet, salty, beautiful: just like the birthday girl.",
+  "Someone's not doing dinner tonight and we respect that.",
+];
+
+function toggleIngredient(el) {
+  el.classList.toggle('selected');
+  updateBowl();
+}
+
+function updateBowl(mix = false) {
+  let selected = [...document.querySelectorAll('.ingredient.selected')].map(s => s.dataset.emoji);
+  const bowl = document.getElementById('bowl');
+  const msg  = document.getElementById('treat-result');
+  const mixBtn = document.getElementById('mix-btn');
+  
+  if (selected.length === 0) {
+    bowl.innerHTML = '<span class="bowl-empty">your bowl is waiting…</span>';
+    msg.textContent = '';
+    mixBtn.style.display = 'none';
+    return;
+  }
+
+  mixBtn.style.display = selected.length > 1 ? 'block' : 'none';
+
+  if (mix) {
+    selected.sort(() => Math.random() - 0.5); // Shuffle array
+  }
+
+  // Add slight staggered animation delays
+  bowl.innerHTML = selected.map((emoji, i) => 
+    `<span style="animation-delay: ${i * 0.05}s">${emoji}</span>`
+  ).join('');
+
+  if (!mix) {
+    msg.textContent = selected.length >= 3
+      ? treatMessages[Math.floor(Math.random() * treatMessages.length)]
+      : 'Keep adding: the bowl wants more…';
+  }
+}
+
+function mixBowl() {
+  const bowl = document.getElementById('bowl');
+  bowl.classList.remove('shake');
+  void bowl.offsetWidth; // trigger reflow
+  bowl.classList.add('shake');
+  updateBowl(true);
+}
+
+/* FLOWER GARDEN */
+function bloomFlower(btn, emoji, msg) {
+  btn.classList.remove('bloomed');
+  void btn.offsetWidth;
+  btn.classList.add('bloomed');
+  
+  const msgEl = document.getElementById('garden-msg');
+  msgEl.style.opacity = '0';
+  setTimeout(() => {
+    msgEl.textContent = msg;
+    msgEl.style.opacity = '1';
+  }, 150);
+}
+
+/* CELEBRATION */
+function launchCelebration() {
+  const emojis = ['🎉','🌸','🍫','🎀','✨','🌷','💖','🥳','🎊'];
+  for (let i = 0; i < 50; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.cssText = `
+        position:fixed;
+        left:${5 + Math.random() * 90}vw;
+        top:-2rem;
+        font-size:${1.2 + Math.random() * 1.8}rem;
+        pointer-events:none;
+        z-index:9999;
+        transition:top ${1.5 + Math.random() * 2}s cubic-bezier(.18,.89,.32,1.28),
+                   transform ${1.5 + Math.random() * 2}s linear,
+                   opacity 0.4s ease ${1.8 + Math.random()}s;
+        transform: rotate(${Math.random() * 360}deg);
+        opacity:1;
+      `;
+      document.body.appendChild(el);
+      requestAnimationFrame(() => {
+        el.style.top = `${70 + Math.random() * 30}vh`;
+        el.style.transform = `rotate(${Math.random() * 720}deg)`;
+      });
+      setTimeout(() => { el.style.opacity = '0'; }, 1900 + Math.random() * 600);
+      setTimeout(() => el.remove(), 3500);
+    }, i * 40);
+  }
+}
+</script>
+</body>
+</html>
